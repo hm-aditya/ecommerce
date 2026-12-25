@@ -8,7 +8,7 @@ export function CategoriesSelection() {
   return (
     <div className="py-24 sm:py-32">
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-extrabold tracking-tight">
+        <h2 className="text-3xl font-bold tracking-tight">
           Shop by Category
         </h2>
 

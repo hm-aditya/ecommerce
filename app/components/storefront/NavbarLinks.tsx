@@ -33,7 +33,7 @@ export const navbarLinks = [
 export default function NavBarLinks() {
   const location =usePathname()
   return (
-    <div className="hidden md:flex justify-center items-center gap-x-2 ml-8">
+    <div className="flex flex-col md:flex-row justify-center items-center gap-x-2 md:ml-8">
       {navbarLinks.map((item) => (
         <Link href={item.href} key={item.id} className={cn(location===item.href?'bg-muted':'hover:bg-muted hover:bg-opacity-75',"group p-2 font-medium rounded-md")}>
           {item.name}
