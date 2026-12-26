@@ -25,7 +25,7 @@ export default async function DashboardLayout({
   noStore();
   const { getUser } = getKindeServerSession();
   const user = await getUser();
-  if (!user || user.email !== "patilad3618@gmail.com") {
+  if (!user || user.email !== `${process.env.ADMIN}`) {
     return redirect("/");
   }
   return (

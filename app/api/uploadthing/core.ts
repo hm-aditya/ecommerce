@@ -20,7 +20,7 @@ export const ourFileRouter = {
       const user = await getUser();
 
       // If you throw, the user will not be able to upload
-      if (!user || user.email !== "patilad3618@gmail.com" )
+      if (!user || user.email !== `${process.env.ADMIN}` )
          throw new UploadThingError("Unauthorized");
       return { userId: user.id };
     })
@@ -47,7 +47,7 @@ export const ourFileRouter = {
         const user = await getUser();
   
         // If you throw, the user will not be able to upload
-        if (!user || user.email !== "patilad3618@gmail.com" )
+        if (!user || user.email !== `${process.env.ADMIN}` )
            throw new UploadThingError("Unauthorized");
         return { userId: user.id };
       })

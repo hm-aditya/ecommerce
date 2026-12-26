@@ -14,7 +14,7 @@ export async function createProduct(prevState: unknown, formData: FormData) {
   const { getUser } = getKindeServerSession();
   const user = await getUser();
 
-  if (!user || user.email !== "patilad3618@gmail.com") {
+  if (!user || user.email !== `${process.env.ADMIN}`) {
     return redirect("/");
   }
   const submission = parseWithZod(formData, {
@@ -45,7 +45,7 @@ export async function createProduct(prevState: unknown, formData: FormData) {
 export async function editProduct(prevState: unknown, formData: FormData) {
   const { getUser } = getKindeServerSession();
   const user = await getUser();
-  if (!user || user.email !== "patilad3618@gmail.com") {
+  if (!user || user.email !== `${process.env.ADMIN}`) {
     return redirect("/");
   }
   const submission = parseWithZod(formData, {
@@ -78,7 +78,7 @@ export async function editProduct(prevState: unknown, formData: FormData) {
 export async function deleteProduct(formData: FormData) {
   const { getUser } = getKindeServerSession();
   const user = await getUser();
-  if (!user || user.email !== "patilad3618@gmail.com") {
+  if (!user || user.email !== `${process.env.ADMIN}`) {
     return redirect("/");
   }
   await prisma.product.delete({
@@ -92,7 +92,7 @@ export async function deleteProduct(formData: FormData) {
 export async function createBanner(prevState: unknown, formData: FormData) {
   const { getUser } = getKindeServerSession();
   const user = await getUser();
-  if (!user || user.email !== "patilad3618@gmail.com") {
+  if (!user || user.email !== `${process.env.ADMIN}`) {
     return redirect("/");
   }
   const submission = parseWithZod(formData, {
@@ -114,7 +114,7 @@ export async function createBanner(prevState: unknown, formData: FormData) {
 export async function deleteBanner(formData: FormData) {
   const { getUser } = getKindeServerSession();
   const user = await getUser();
-  if (!user || user.email !== "patilad3618@gmail.com") {
+  if (!user || user.email !== `${process.env.ADMIN}`) {
     return redirect("/");
   }
   await prisma.banner.delete({
