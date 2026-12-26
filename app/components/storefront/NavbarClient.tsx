@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -18,7 +19,24 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-export function NavbarClient({ user, total }: { user: any; total: number }) {
+import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
+
+type NavbarUser = Awaited<
+  ReturnType<Awaited<ReturnType<typeof getKindeServerSession>>["getUser"]>
+>;
+
+export function NavbarClient({
+  user,
+  total,
+}: {
+  user: NavbarUser;
+  total: number;
+}) {
+  const email = user?.email ?? "";
+  const name = user?.given_name ?? "";
+  const userImage =
+    user?.picture ?? `https://avatar.vercel.sh/${name || "user"}`;
+
   return (
     <nav className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
       <div className="flex items-center">
@@ -46,11 +64,9 @@ export function NavbarClient({ user, total }: { user: any; total: number }) {
               </Link>
 
               <UserDropdown
-                email={user.email}
-                name={user.given_name}
-                userImage={
-                  user.picture ?? `https://avatar.vercel.sh/${user.given_name}`
-                }
+                email={email}
+                name={name}
+                userImage={userImage}
               />
             </>
           ) : (
@@ -84,9 +100,9 @@ export function NavbarClient({ user, total }: { user: any; total: number }) {
 
             <div className="mt-6 flex flex-col gap-4">
               <div className="px-4">
-                {" "}
                 <NavbarLinks />
               </div>
+
               {user ? (
                 <>
                   <Link href="/bag" className="flex items-center gap-2">
@@ -95,12 +111,9 @@ export function NavbarClient({ user, total }: { user: any; total: number }) {
                   </Link>
 
                   <UserDropdown
-                    email={user.email}
-                    name={user.given_name}
-                    userImage={
-                      user.picture ??
-                      `https://avatar.vercel.sh/${user.given_name}`
-                    }
+                    email={email}
+                    name={name}
+                    userImage={userImage}
                   />
                 </>
               ) : (

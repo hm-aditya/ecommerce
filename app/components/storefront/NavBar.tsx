@@ -3,7 +3,6 @@ import { redis } from "@/app/lib/redis";
 import { Cart } from "@/app/lib/interfaces";
 import { NavbarClient } from "./NavbarClient";
 
-
 export async function Navbar() {
   const { getUser } = getKindeServerSession();
   const user = await getUser();
