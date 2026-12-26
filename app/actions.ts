@@ -25,7 +25,7 @@ export async function createProduct(prevState: unknown, formData: FormData) {
     return submission.reply();
   }
   const flattenUrls = submission.value.images.flatMap((urlString) =>
-    urlString.split(",").map((url) => url.trim())
+    urlString.split(",").map((url) => url.trim()),
   );
 
   await prisma.product.create({
@@ -55,7 +55,7 @@ export async function editProduct(prevState: unknown, formData: FormData) {
     return submission.reply();
   }
   const flattenUrls = submission.value.images.flatMap((urlString) =>
-    urlString.split(",").map((url) => url.trim())
+    urlString.split(",").map((url) => url.trim()),
   );
   const productId = formData.get("productId") as string;
   await prisma.product.update({
@@ -211,27 +211,39 @@ export async function checkOut() {
   }
   if (cart && cart.items) {
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] =
-      cart.items.map((item) => (
-        { 
-          price_data: { 
-            currency: "usd",
-            unit_amount: item.price * 100,
-            product_data: {
-              name: item.name,
-              images: [item.imageString],
-            }
-           },
-           quantity: item.quantity,
-        }));
+      cart.items.map((item) => ({
+        price_data: {
+          currency: "usd",
+          unit_amount: item.price * 100,
+          product_data: {
+            name: item.name,
+            images: [item.imageString],
+          },
+        },
+        quantity: item.quantity,
+      }));
+    const appUrl =
+      process.env.KINDE_SITE_URL ||
+      (process.env.NODE_ENV === "development" ? "http://localhost:3000" : "");
+      
+    if (!appUrl) {
+      throw new Error("APP_URL environment variable is missing");
+    }
+
+    if (!appUrl) {
+      throw new Error("APP_URL environment variable is missing");
+    }
+
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: lineItems,
-      success_url: process.env.NODE_ENV==="development"? "http://localhost:3000/payment/success":"https://ecommerce-smoky-alpha.vercel.app/payment/success",
-      cancel_url: process.env.NODE_ENV==="development"?"http://localhost:3000/payment/cancel":"https://ecommerce-smoky-alpha.vercel.app/payment/cancel",  
+      success_url: `${appUrl}/payment/success`,
+      cancel_url: `${appUrl}/payment/cancel`,
       metadata: {
         userId: user.id,
-      }
+      },
     });
+
     return redirect(session.url as string);
   }
 }
