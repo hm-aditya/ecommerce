@@ -33,6 +33,15 @@ export async function GET() {
     });
     console.log("first time user", dbUser);
   }
+  const appUrl =
+  process.env.KINDE_SITE_URL ||
+  (process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : null);
 
-  return NextResponse.redirect(process.env.NODE_ENV === "development"?"http://localhost:3000/":"https://ecommerce-smoky-alpha.vercel.app");
+if (!appUrl) {
+  throw new Error("APP_URL environment variable is missing");
+}
+
+return NextResponse.redirect(new URL("/", appUrl));
 }
